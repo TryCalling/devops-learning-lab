@@ -5,4 +5,4 @@ metadata:
   namespace: devops-lab
 data:
   SPRING_PROFILES_ACTIVE: "k8s"
-
+  APP_ENVIRONMENT: "kubernetes"

@@ -15,12 +15,21 @@ spec:
     spec:
       containers:
         - name: devops-learning-lab
-          image: trycalling/devops-learning-lab:latest
+          image: ghcr.io/trycalling/devops-learning-lab:latest
           ports:
             - containerPort: 8080
           envFrom:
             - configMapRef:
                 name: devops-learning-lab-config
+            - secretRef:
+                name: devops-learning-lab-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
@@ -33,4 +42,3 @@ spec:
               port: 8080
             initialDelaySeconds: 20
             periodSeconds: 20
-

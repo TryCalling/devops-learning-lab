@@ -29,6 +29,11 @@ pipeline {
                 sh 'docker build -t ${IMAGE_NAME}:jenkins .'
             }
         }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
     }
 }
-

@@ -9,6 +9,8 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
@@ -27,3 +29,11 @@ jobs:
       - name: Build package
         run: mvn clean package -DskipTests
 
+      - name: Build Docker image
+        run: docker build -t devops-learning-lab:ci .
+
+      - name: Upload jar artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devops-learning-lab-jar
+          path: target/*.jar
