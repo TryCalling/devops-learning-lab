@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devops-learning-lab-ingress
+  namespace: devops-lab
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: devops-learning-lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: devops-learning-lab-service
+                port:
+                  number: 80
+

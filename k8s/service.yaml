@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-learning-lab-service
+  namespace: devops-lab
+spec:
+  selector:
+    app: devops-learning-lab
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+
