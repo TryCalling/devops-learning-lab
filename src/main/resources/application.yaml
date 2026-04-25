@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: devops-learning-lab
+
+server:
+  port: 8080
+
+app:
+  environment: ${APP_ENVIRONMENT:local}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+
+info:
+  app:
+    name: devops-learning-lab
+    description: Learning-focused Spring Boot and DevOps practice project
+    owner: TryCalling
